@@ -38,3 +38,6 @@ build/
 .next/
 out/
 *.tsbuildinfo
+
+# Cloudflare wrangler
+.wrangler/
