@@ -7,7 +7,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 mqtt-insight 데스크톱 앱(`../mqtt-insight/`) 홍보용 정적 사이트. Next.js static export.
 
 - **도메인:** https://mqtt-insight.advenoh.pe.kr
-- **스펙:** `docs/superpowers/specs/2026-07-04-landing-site-design.md`
 - **참고 구현:** `../markora.advenoh.pe.kr/` — 같은 구조의 랜딩 (이 사이트의 원본 패턴)
 
 ## 빌드 / 개발
