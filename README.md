@@ -51,7 +51,6 @@ Netlify builds `main` with `npm run build` and publishes `out/` (see `netlify.to
 ## Related
 
 - App repository: [kenshin579/mqtt-insight](https://github.com/kenshin579/mqtt-insight)
-- Design spec & implementation plan: `docs/superpowers/`
 
 ## License
 
