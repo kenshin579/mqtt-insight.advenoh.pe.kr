@@ -10,7 +10,7 @@ Landing site and documentation for [mqtt-insight](https://github.com/kenshin579/
 - TypeScript, Tailwind CSS (utilities only) + custom design tokens (`styles/`)
 - [next-themes](https://github.com/pacocoursey/next-themes) for dark/light mode
 - Markdown-driven docs pipeline (gray-matter + remark/rehype), tested with vitest
-- Deployed on [Netlify](https://www.netlify.com/)
+- Deployed as [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) static assets
 
 ## Development
 
@@ -46,7 +46,11 @@ Manual pages are generated at build time from `content/docs/{en,ko}/NN-slug.md`:
 
 ## Deployment
 
-Netlify builds `main` with `npm run build` and publishes `out/` (see `netlify.toml`). Google Analytics is enabled by setting the `NEXT_PUBLIC_GA_ID` environment variable in the Netlify UI.
+Every push to `main` runs `.github/workflows/deploy.yml`: it builds with Node 22 (`npm ci --legacy-peer-deps`, `npm run build`) and `cloudflare/wrangler-action` uploads `out/` as Workers static assets using `wrangler.jsonc` (unknown paths serve `out/404.html`).
+
+- Host: the `routes` entry in `wrangler.jsonc` (`mqtt-insight.advenoh.pe.kr/*`). The DNS record is managed by external-dns in `kenshin579/charts` and must be proxied for the route to receive requests.
+- GitHub secrets: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+- Google Analytics is enabled when `NEXT_PUBLIC_GA_ID` is set at build time. `deploy.yml` does not set it today, so GA is off in production.
 
 ## Related
 
